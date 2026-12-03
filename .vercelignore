@@ -1,0 +1,6 @@
+data/
+**/server.lock
+.env*
+test/
+tools/
+*-passwords.csv

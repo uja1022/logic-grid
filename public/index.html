@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#030d1f">
+  <title>AS4TG Peripheral Threshold: Logic Grid</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin-800-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/open-sans-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/k/bg_student.webp" fetchpriority="high">
+  <style>
+    html, body { margin: 0; height: 100%; background: #010612; }
+    .rotate { display: none; }
+    /* loading: the screen stays invisible until its pictures are ready (see html() in app.js); the bar shows after a moment */
+    #app.loading .vp { opacity: 0; pointer-events: none; }
+    #app::before, #app::after { content: ""; position: fixed; left: 50%; top: 50%; z-index: 50; opacity: 0; visibility: hidden; pointer-events: none; }
+    #app::before { content: "LOADING"; transform: translate(-50%, -40px); color: #ffd84a; font: 600 15px/1 system-ui, sans-serif; letter-spacing: .35em; text-indent: .35em; }
+    #app::after { width: min(320px, 60vw); height: 6px; transform: translateX(-50%); border-radius: 3px;
+      background: linear-gradient(90deg, #ffd84a calc(var(--load, 0) * 100%), rgba(111, 220, 255, .18) 0); box-shadow: 0 0 12px rgba(255, 216, 74, .35); }
+    #app.loading::before, #app.loading::after { visibility: visible; animation: ld-in .3s .25s forwards; }
+    @keyframes ld-in { to { opacity: 1; } }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/kit.css">
+  <script src="/app.js" defer></script>
+  <script src="/teacher.js" defer></script>
+</head>
+<body>
+  <main id="app" class="loading" aria-live="polite"></main>
+  <noscript>Peripheral Threshold needs JavaScript.</noscript>
+  <div class="rotate" role="status"><div><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="none" stroke="#ffd84a" stroke-width="3"/><circle cx="24" cy="38" r="2" fill="#ffd84a"/></svg><b>Turn your device sideways</b>Peripheral Threshold is played in landscape.</div></div>
+</body>
+</html>

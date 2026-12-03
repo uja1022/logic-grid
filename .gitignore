@@ -1,0 +1,10 @@
+data/
+.env
+*.log
+node_modules/
+.vercel
+.env*
+*-passwords.csv
+__pycache__/
+**/server.lock
+!.env.example
